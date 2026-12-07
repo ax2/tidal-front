@@ -792,3 +792,14 @@ aside small {
     right: auto;
   }
 }
+@media (max-height: 560px) and (orientation: landscape) {
+  .forecast.fight {
+    display: none;
+  }
+  .forecast.prep {
+    top: auto;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

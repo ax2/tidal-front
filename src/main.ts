@@ -132,7 +132,7 @@ function battle() {
   return `<div class="top hud"><div class="stats"><b>${icon('shield')}<span id="life"></span></b><b class="gold">${icon('coin')}<span id="cash"></span></b></div>
  ${btn('intel', '<div><strong>第 ' + pad(g.wave) + ' 波' + (mode === 2 ? '' : ' / 20') + '</strong><em id="remaining"></em></div>', 'wave')}
  ${row(btn('rate', rate + '×') + btn('pause', icon('pause')))}</div><div id="boss"></div>
- <div class="forecast">${btn(
+ <div class="forecast ${g.state}">${btn(
    'intel',
    icon('wave') +
      (low(g.wave) ? '退潮 · 浅滩' : '涨潮 · 北线') +
@@ -145,7 +145,7 @@ function battle() {
  )}</div>
  <div class="camera">${btn('in', '＋') + btn('reset', icon('aim')) + btn('out', '−')}</div>
  <div class="bottom"><div class="skills">${skills.map((s, i) => btn('skill' + i, icon(['jet', 'snow', 'med'][i]) + '<small>' + s + '</small><em id="cd' + i + '"></em>', skill === i ? 'selected' : '')).join('')}</div>
- ${g.state === 'prep' ? btn('go', icon('play') + '<div id="go"></div>', 'primary') : btn('intel', '下波情报 ›', 'next')}</div>
+ ${g.state === 'prep' ? btn('go', icon('play') + '<div id="go"></div>', 'primary') : btn('intel', g.wave === 20 && mode !== 2 ? '最终波情报 ›' : '下波情报 ›', 'next')}</div>
  ${sel >= 0 || skill >= 0 ? panel() : ''}`
 }
 function panel() {

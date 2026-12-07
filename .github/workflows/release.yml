@@ -1,0 +1,28 @@
+name: Release Tidal Front
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - shell: pwsh
+        run: ./windows/build.ps1
+      - name: Publish verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          gh release create "v$version" dist/TidalFront-Windows.zip dist/TidalFront.html --target $env:GITHUB_SHA --title "潮汐前线：海岸堡垒 v$version" --notes "20 波海岛战役、六塔双专精、潮汐换路、三场首领战与无尽模式。Windows 请解压 ZIP，双击 TidalFront.exe，使用系统 Edge 运行。也可以直接下载独立 HTML，用支持 WebGL 2 的浏览器打开。内含环境音和战斗音效，无背景音乐。"

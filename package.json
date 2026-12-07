@@ -1,0 +1,21 @@
+{
+  "name": "tidal-front",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./ && node pack.mjs",
+    "test": "node --experimental-strip-types tests/check.mjs",
+    "windows": "powershell -NoProfile -File windows/build.ps1"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/three": "0.170.0",
+    "vite": "7.3.3"
+  }
+}
